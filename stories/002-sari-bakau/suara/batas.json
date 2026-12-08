@@ -1,0 +1,21 @@
+{
+ "batas": [
+  0,
+  4.77,
+  9.97,
+  13.8,
+  17.8,
+  21.5,
+  27.34,
+  35.85,
+  40.5,
+  47.87,
+  51.92,
+  57.17,
+  59.68,
+  66.96,
+  74.55,
+  77.636
+ ],
+ "catatan": "batas adegan pada voice.mp3 (detik), dipetakan manual dari jeda bicara"
+}
