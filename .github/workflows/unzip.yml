@@ -1,8 +1,8 @@
 name: unzip
-# Unggah .zip ke folder unggah/ (lewat web GitHub), workflow ini membukanya ke root repo lalu commit otomatis.
+# Buka file .zip (di root repo atau di folder unggah/) ke root repo, lalu commit otomatis.
 on:
   push:
-    paths: ["unggah/*.zip"]
+    paths: ["*.zip", "unggah/*.zip"]
   workflow_dispatch:
 
 permissions:
@@ -13,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Buka semua zip di unggah/
+      - name: Buka semua zip
         run: |
           shopt -s nullglob
-          zips=(unggah/*.zip)
+          zips=(*.zip unggah/*.zip)
           if [ ${#zips[@]} -eq 0 ]; then echo "Tidak ada zip."; exit 0; fi
           for z in "${zips[@]}"; do
             tmp=$(mktemp -d); unzip -q -o "$z" -d "$tmp"
@@ -24,6 +24,7 @@ jobs:
             n=$(find "$tmp" -mindepth 1 -maxdepth 1 | wc -l)
             if [ "$n" -eq 1 ] && [ -d "$(find "$tmp" -mindepth 1 -maxdepth 1)" ]; then src=$(find "$tmp" -mindepth 1 -maxdepth 1); else src="$tmp"; fi
             find "$src" -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+            rm -rf "$src/.github"   # workflow tidak boleh ditulis oleh token workflow
             cp -a "$src"/. .
             rm -f "$z"; rm -rf "$tmp"
             echo "Dibuka: $z"
