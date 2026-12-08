@@ -1,0 +1,36 @@
+name: unzip
+# Unggah .zip ke folder unggah/ (lewat web GitHub), workflow ini membukanya ke root repo lalu commit otomatis.
+on:
+  push:
+    paths: ["unggah/*.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buka semua zip di unggah/
+        run: |
+          shopt -s nullglob
+          zips=(unggah/*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then echo "Tidak ada zip."; exit 0; fi
+          for z in "${zips[@]}"; do
+            tmp=$(mktemp -d); unzip -q -o "$z" -d "$tmp"
+            # jika isi zip satu folder tunggal, naikkan isinya ke root
+            n=$(find "$tmp" -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$n" -eq 1 ] && [ -d "$(find "$tmp" -mindepth 1 -maxdepth 1)" ]; then src=$(find "$tmp" -mindepth 1 -maxdepth 1); else src="$tmp"; fi
+            find "$src" -name __pycache__ -prune -exec rm -rf {} + 2>/dev/null || true
+            cp -a "$src"/. .
+            rm -f "$z"; rm -rf "$tmp"
+            echo "Dibuka: $z"
+          done
+      - name: Commit hasil
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; else git commit -m "Buka zip unggahan" && git push; fi
