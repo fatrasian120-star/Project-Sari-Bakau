@@ -618,9 +618,15 @@ def load_sb(path):
     return sb
 
 def resolve_voice(sb):
+    """Cari file suara. Jika storyboard menyebut `voice` tapi file tidak ada -> berhenti dengan pesan jelas
+    (jangan diam-diam membuat video tanpa narasi). Tanpa `voice`, cari suara/voice.(mp3|wav|m4a) di folder cerita."""
     v = sb.get("voice")
-    if not v: return None
-    for c in (v, os.path.join(sb["_dir"], v)):
+    if v:
+        for c in (v, os.path.join(sb["_dir"], v)):
+            if os.path.exists(c): return c
+        raise FileNotFoundError(f"File suara '{v}' tidak ditemukan (dicari juga di {sb['_dir']}). Pastikan suara/voice.mp3 ikut ter-commit di repo.")
+    for ext in ("mp3", "wav", "m4a"):
+        c = os.path.join(sb["_dir"], "suara", "voice." + ext)
         if os.path.exists(c): return c
     return None
 
