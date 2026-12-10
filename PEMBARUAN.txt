@@ -1,1 +1,1 @@
-Perbaikan: render berhenti jika file suara hilang; suara dipasang ulang.
+Pembaruan: cerita 003 v5 (kamera adegan 6)

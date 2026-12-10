@@ -164,12 +164,75 @@ class OmbakProp {
       q.n.p = [x, Math.max(0, y), z + (q.b - .5) * 1.2 + ph * .5]; q.n.s = [sc, sc, sc]; q.n.alpha = .85 * (1 - ph); });
   }
 }
+
+// ---- sarang penyu: gundukan pasir, jejak dari laut, kayu tanda, telur (gali) dan pasir bergerak saat menetas
+class SarangProp {
+  constructor(gx, spec, i) {
+    this.spec = spec; this.node = new Node(); this.extra = []; const R = rng(57), m = (k, fn) => gx.cached(k, fn), add = n => { this.extra.push(n); return n; };
+    this.mound = add(Object.assign(new Node(m('smound', () => sphere(1, 16, 8))), { tint: [.86, .72, .48], noShadow: false })); this.mound.s = [.42, .07, .36];
+    this.hole = add(Object.assign(new Node(m('shole', () => disc(1, 18))), { tint: [.30, .20, .12], noShadow: true }));
+    this.eggs = []; for (let k = 0; k < 16; k++) { const a = R() * 6.28, r = Math.sqrt(R()) * .15; this.eggs.push({ n: add(Object.assign(new Node(m('segg', () => sphere(1, 10, 8))), { tint: [.98, .94, .84], emis: .05, outline: .006 })), x: Math.cos(a) * r, z: Math.sin(a) * r * .8, y: R() * .03, d: R() }); }
+    this.stick = add(Object.assign(new Node(m('sstick', () => cylinder(.018, .022, 1, 8))), { tint: [.55, .36, .2], outline: .004 }));
+    this.flag = add(Object.assign(new Node(m('sflag', () => cylinder(.07, .07, .012, 3))), { tint: [1, .85, .15], outline: .004 }));
+    this.trk = []; const nT = 14; for (let k = 0; k < nT; k++) for (const sx of [-1, 1]) this.trk.push({ n: add(Object.assign(new Node(m('strk', () => sphere(1, 8, 5))), { tint: [.5, .38, .24], noShadow: true })), k, sx });
+    this.drag = add(Object.assign(new Node(m('sdrag', () => sphere(1, 8, 5))), { tint: [.62, .5, .33], noShadow: true }));
+  }
+  update(t, ts, W) {
+    const s = this.spec, u = ts / W.dur, x = W.wx(s.x), z = s.z ?? -.4, y = W.levY, sc = s.skala || 1, gali = Array.isArray(s.gali) ? lerp(s.gali[0], s.gali[1], clamp(ts / W.dur)) : (s.gali ?? 0), moving = s.bergerak ? clamp((u - s.bergerak) / .3) : 0, wob = moving * Math.sin(t * 22) * .006;
+    this.mound.p = [x, y - .02, z]; this.mound.s = [.42 * sc, (.075 + moving * .05 * (.5 + .5 * Math.sin(t * 9))) * sc, .36 * sc]; this.mound.r = [Math.sin(t * 17) * moving * .05, 0, wob * 8];
+    this.hole.visible = gali > .02; this.hole.p = [x, y + .113 * sc / 1.7 * 1.0 + .0, z]; this.hole.s = [.2 * gali * sc, 1, .17 * gali * sc];
+    this.eggs.forEach(q => { q.n.visible = gali > .3 && !s.sembunyiTelur; const sz = .05 * sc; q.n.p = [x + q.x * sc, y + .135 * sc / 1.7 + q.y * sc - (1 - gali) * .1, z + q.z * sc]; q.n.s = [sz, sz * 1.04, sz]; });
+    this.stick.visible = !!s.kayu; const kt = s.kayu ? back((ts - (s.kayuT || 0)) / .35) : 0; this.stick.p = [x + .34 * sc, y - .04, z + .1]; this.stick.s = [1, .8 * kt + .001, 1]; this.stick.r = [0, 0, .08];
+    this.flag.visible = !!s.kayu; this.flag.p = [x + .34 * sc + .05, y + .62 * kt, z + .1]; this.flag.s = [kt, kt, kt]; this.flag.r = [PI / 2, 0, 0.3];
+    const tr = s.jejak ? 1 : 0, z1 = s.jejakDari ?? -3.0;
+    this.trk.forEach(q => { q.n.visible = !!tr; const f = q.k / 13, zz = lerp(z1, z + .35, f); q.n.p = [x + q.sx * .2 + Math.sin(f * 3) * .05, y - .015, zz]; q.n.s = [.3, .03, .1]; q.n.r = [0, q.sx * .5 + .1, 0]; });
+    this.drag.visible = !!tr; this.drag.p = [x, y - .02, (z1 + z + .35) / 2]; this.drag.s = [.09, .012, Math.abs(z + .35 - z1) / 2];
+  }
+}
+// ---- tukik: kawanan penyu kecil berlari dari sarang ke laut mengikuti cahaya bulan
+class TukikProp {
+  constructor(gx, spec, i) {
+    this.spec = spec; this.node = new Node(); this.extra = []; const n = spec.n || 14, R = rng(77), m = (k, fn) => gx.cached(k, fn); this.ks = [];
+    for (let k = 0; k < n; k++) { const root = new Node(); root.visible = false; this.extra.push(root);
+      const sh = root.add(Object.assign(new Node(m('tkshell', () => sphere(1, 12, 8))), { tint: [.30, .48, .30], emis: .12, outline: .005 })); sh.s = [.07, .032, .055]; sh.p = [0, .035, 0];
+      const pl = root.add(Object.assign(new Node(m('tkpl', () => sphere(1, 10, 6))), { tint: [.85, .8, .6] })); pl.s = [.06, .018, .048]; pl.p = [0, .012, 0];
+      const hd = root.add(Object.assign(new Node(m('tkhead', () => sphere(1, 10, 8))), { tint: [.42, .56, .34], emis: .1, outline: .004 })); hd.s = [.03, .026, .028]; hd.p = [.075, .035, 0];
+      const fl = []; for (const sx of [-1, 1]) { const f = root.add(Object.assign(new Node(m('tkfl', () => sphere(1, 8, 5))), { tint: [.38, .52, .3], emis: .1, outline: .003 })); f.s = [.045, .01, .02]; f.p = [.03, .02, sx * .06]; fl.push({ f, sx }); }
+      this.ks.push({ root, fl, d: R(), ph: R() * 6.28, dx: (R() - .5) * 2, sp: .75 + R() * .5 }); }
+  }
+  update(t, ts, W) {
+    const s = this.spec, u = clamp((ts / W.dur - (s.mulai || 0)) / Math.max(.05, (s.akhir ?? 1) - (s.mulai || 0))), sc = s.skala || 1.3, x0 = W.wx(s.x), z0 = s.z0 ?? -.4, z1 = s.z1 ?? -3.2, sebar = s.sebar ?? 1.2;
+    this.ks.forEach((q, i) => { const st = q.d * (s.tunda ?? .35), v = clamp((u - st) / Math.max(.05, 1 - (s.tunda ?? .35))) * q.sp, p = clamp(v), on = u > st && p < 1;
+      q.root.visible = on; if (!on) return; const e = lerp(0, 1, p), zz = lerp(z0, z1, e), xx = x0 + q.dx * sebar * Math.sin(e * 1.6) + Math.sin(t * 6 + q.ph) * .02, yy = W.levY + Math.max(0, Math.sin(t * 14 + q.ph)) * .008, rise = clamp(p * 6);
+      q.root.p = [xx, yy - (1 - rise) * .08, zz]; q.root.r = [0, -PI / 2 + Math.atan2(q.dx * sebar * Math.cos(e * 1.6) * 1.6, -(z1 - z0)) * -1 * .0 + q.dx * .25, Math.sin(t * 14 + q.ph) * .05]; const k2 = sc * rise; q.root.s = [k2, k2, k2];
+      q.fl.forEach(o => { o.f.r = [Math.sin(t * 14 + q.ph + (o.sx > 0 ? 0 : PI)) * .8, 0, o.sx * .4]; }); });
+  }
+}
+
+// ---- senter: badan + berkas cahaya kerucut; menyala lalu dimatikan pada fraksi `mati` (berkedip sebelum padam)
+class SenterProp {
+  constructor(gx, spec, i) {
+    this.spec = spec; this.node = new Node(); this.extra = []; const m = (k, fn) => gx.cached(k, fn);
+    this.body = Object.assign(new Node(m('snbody', () => cylinder(.03, .035, .2, 10))), { tint: [.25, .27, .32], outline: .004 }); this.head = Object.assign(new Node(m('snhead', () => cylinder(.055, .035, .06, 10))), { tint: [.9, .85, .4], emis: .3 });
+    this.beam = Object.assign(new Node(m('snbeam', () => cylinder(.4, .02, 1.6, 20, [1, 1, 1], false))), { tint: [1, .95, .7], emis: 1, noShadow: true, alpha: .22, cull: false });
+    this.extra.push(this.body, this.head, this.beam);
+  }
+  update(t, ts, W) {
+    const s = this.spec, u = ts / W.dur, mati = s.mati ?? 2, on = u < mati ? 1 : 0, kedip = u > mati - .08 && u < mati ? (Math.sin(t * 40) > 0 ? 1 : .2) : on, rot = s.rot ?? 2.5, x = W.wx(s.x), y = (s.y ?? .5) + W.levY;
+    for (const n of [this.body, this.head]) { n.p = [x, y, s.z ?? .3]; n.r = [0, 0, rot]; }
+    this.head.p = [x - Math.sin(rot) * .2, y + Math.cos(rot) * .2, s.z ?? .3];
+    this.beam.p = [x - Math.sin(rot) * .26, y + Math.cos(rot) * .26, s.z ?? .3]; this.beam.r = [0, 0, rot]; this.beam.visible = kedip > 0; this.beam.alpha = .2 * kedip; this.head.emis = .3 + kedip * .9;
+  }
+}
 function makeProp(gx, spec, i) {
   switch (spec.jenis) {
     case 'bakau': return new BakauProp(gx, spec, i);
     case 'tunas': return new TunasProp(gx, spec, i);
     case 'perahu': return new PerahuProp(gx, spec, i);
     case 'ombak': return new OmbakProp(gx, spec, i);
+    case 'sarang': return new SarangProp(gx, spec, i);
+    case 'senter': return new SenterProp(gx, spec, i);
+    case 'tukik': return new TukikProp(gx, spec, i);
   }
   return makeProp0(gx, spec, i);
 }

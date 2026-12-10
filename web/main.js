@@ -103,7 +103,7 @@ function renderGL(si, t) {
     { // lip-sync: mulut mengikuti amplitudo suara narasi (hero = narator; tokoh lain saat mengucap kutipan bubble)
       const env = (window.ENVA && ENVA[Math.min(ENVA.length - 1, Math.max(0, Math.round(gt * 60)))]) || 0;
       const bsp = s.bubble && s.bubble.oleh === a.id && t >= (s.bubble.mulai ?? .15) * dur;
-      const narr = a.id === 'hero' && !(s.bubble && s.bubble.oleh !== 'hero'), calm = ['diam', 'bicara', 'tunjuk', 'jalan', 'tolak', 'pikir', 'sombong', 'duduk', 'jongkok_diam', 'bangga', 'tunjuk_laut', 'cemberut', 'malu', 'pegang_bibit', 'bawa', 'heran', 'takut'].includes(act);
+      const narr = a.id === 'hero' && !(s.bubble && s.bubble.oleh !== 'hero'), calm = ['diam', 'bicara', 'tunjuk', 'jalan', 'tolak', 'pikir', 'sombong', 'duduk', 'jongkok_diam', 'bangga', 'tunjuk_laut', 'cemberut', 'malu', 'pegang_bibit', 'pegang_senter', 'senter_mati', 'bawa', 'heran', 'takut'].includes(act);
       if (window.ENVA && calm && (bsp || narr)) { const e = Math.min(1, env * 1.25); P.mo = e > .12 ? .15 + e * .75 : 0; P.mw = .9 + e * .25; P.smile = P.mo ? .1 : Math.max(P.smile, .3); }
       else if (window.ENVA && act === 'bicara') P.mo = 0; }
     if (!P.lookx) { const o = (s.aktor || []).find(q => q !== a && CHARS[q.id]); if (o) { const ox = o.jalan_ke !== undefined ? lerp(o.x ?? .5, o.jalan_ke, clamp((t / dur - (o.mulai || 0)) / Math.max(o.lama ?? .85, .05))) : (o.x ?? .5); P.lookx = Math.sign(ox - ax) * .45; } }

@@ -16,14 +16,14 @@ KAMERA = {"geser-kanan", "geser-kiri", "zoom-in", "zoom-out", "dekat", "diam"}
 AKSI = {"diam", "bicara", "jalan", "tertawa", "tunjuk", "kaget", "pikir", "sombong", "senang", "sedih"}
 TOPI = {"none", "rambut", "topi", "peci", "kerudung", "caping", "mahkota", "helm", "topi-pelaut"}
 EFEK = {"guncang", "puing", "kilat", ""}
-AKSI |= {"gali", "semprot", "tuang", "angkat", "pikul", "keranjang", "bahu", "perut", "melongok", "geleng", "tolak", "salam", "duduk", "jongkok", "jongkok_diam"}
-AKSI |= {"tanam", "bawa", "pegang_bibit", "lari", "lambai", "tepuk", "cemberut", "heran", "malu", "bangga", "takut", "tunjuk_laut"}
+AKSI |= {"gali", "gali_pasir", "semprot", "tuang", "angkat", "pikul", "keranjang", "bahu", "perut", "melongok", "geleng", "tolak", "salam", "duduk", "jongkok", "jongkok_diam"}
+AKSI |= {"tanam", "bawa", "pegang_bibit", "lari", "lambai", "tepuk", "cemberut", "heran", "malu", "bangga", "takut", "tunjuk_laut", "pegang_senter", "senter_mati"}
 CUACA = {"", "gerimis", "hujan", "badai"}
 WAKTU = {"pagi", "siang", "senja", "badai", "malam", "cerah"}
 TRANS = {"potong", "fade", "geser-kiri", "geser-kanan", "geser-atas", "iris", "bintang", "hati", "ombak", "tirai", "gelembung", "zoom", "kilat"}
 PARTIKEL = {"konfeti", "daun", "kilau", "gelembung", "kelopak", "kunang", "awan"}
 KARTU = {"starburst", "chip", "stat", "vs", "catatan", "waktu", "lokasi", "judul", "fakta", "stiker"}
-PROPS = {"bakau", "tunas", "perahu", "ombak", "hektar","kios", "parit", "tanah", "kabut", "hujan-ikan", "karung", "guci", "peti", "papan", "bola", "lonceng", "meja", "pohon", "batu", "koin", "kapal", "teks", "ikan", "padi", "guci", "papan"}
+PROPS = {"bakau", "sarang", "tukik", "senter", "tunas", "perahu", "ombak", "hektar","kios", "parit", "tanah", "kabut", "hujan-ikan", "karung", "guci", "peti", "papan", "bola", "lonceng", "meja", "pohon", "batu", "koin", "kapal", "teks", "ikan", "padi", "guci", "papan"}
 MAX_SCENE_WORDS = 20
 
 DEFAULT = {

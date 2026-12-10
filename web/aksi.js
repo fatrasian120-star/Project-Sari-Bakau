@@ -84,6 +84,11 @@ function buildTool(gx, name) {
     for (let i = 0; i < 6; i++) { const x = (i % 3 - 1) * .13, z = (i < 3 ? -1 : 1) * .07, bg = root.add(mk(m('kt_bag', () => cylinder(.045, .05, .1, 10)), { tint: [.15, .14, .16] })); bg.p = [x, .06, z];
       const st = root.add(mk(m('kt_st', () => cylinder(.008, .01, .2, 5)), { tint: [.4, .6, .2] })); st.p = [x, .15, z]; const lf = root.add(mk(m('kt_lf', () => sphere(1, 7, 5)), { tint: [.3, .7, .25] })); lf.s = [.05, .02, .04]; lf.p = [x, .35, z]; }
     root.grips = [[-.23, .08, 0], [.23, .08, 0]];
+  } else if (name === 'senter' || name === 'senter_mati') {   // senter genggam; 'senter' menyala dengan berkas cahaya kerucut
+    root.add(mk(m('sn_b', () => cylinder(.03, .035, .2, 10)), { tint: [.25, .27, .32], outline: OL }));
+    const hd = root.add(mk(m('sn_h', () => cylinder(.055, .035, .06, 10)), { tint: [.9, .85, .4], emis: name === 'senter' ? 1 : 0 })); hd.p = [0, .2, 0];
+    if (name === 'senter') { const bm = root.add(mk(m('sn_beam', () => cylinder(.4, .02, 1.5, 20, [1, 1, 1], false)), { tint: [1, .95, .7], emis: 1, noShadow: true, alpha: .22, cull: false })); bm.p = [0, .26, 0]; }
+    root.grips = [[0, .08, 0]];
   }
   root.visible = false; return root;
 }
@@ -169,6 +174,8 @@ EXTRA.tanam = (P, t, mt) => {   // jongkok di lumpur, menancapkan bibit bakau (m
 EXTRA.bawa = (P, t) => {   // membawa peti bibit di depan perut
   P.tool = { name: 'kotak', p: [0, .12, .36], phi: 0, psi: 0, g: [0, 1] }; P.lean = -.05; P.smile = .6; P.hx = .05; P.hy = Math.sin(t * 1.3) * .1;
 };
+EXTRA.pegang_senter = (P, t) => { P.tool = { name: 'senter', p: [-.15, .13, .3], phi: 2.35, psi: 0, g: [0, null] }; P.hand = { L: [-.15, .11, .29] }; P.smile = .4; P.hx = .1; P.hy = Math.sin(t * 1.1) * .1; };
+EXTRA.senter_mati = (P, t) => { P.tool = { name: 'senter_mati', p: [-.13, .05, .22], phi: 2.9, psi: 0, g: [0, null] }; P.hand = { L: [-.13, .03, .21] }; P.smile = .35; P.hx = .12; P.hy = Math.sin(t * .9) * .08; };
 EXTRA.pegang_bibit = (P, t) => { P.tool = { name: 'bibit', p: [-.12, .10, .33], phi: .1, psi: 0, g: [0, null] }; P.smile = .65; P.hx = .06; P.hy = Math.sin(t * 1.1) * .12; };
 EXTRA.lari = (P, t, mt, ph) => {   // lari kecil riang
   const g = ph === undefined ? t * 9 : ph * 1.6, s = Math.sin(g);
@@ -185,4 +192,8 @@ EXTRA.heran = (P, t, mt) => { const k = sm(mt / .3); P.eye = 1.3; P.pup = .75; P
 EXTRA.malu = (P, t) => { P.smile = .5; P.hx = .25; P.hy = .35 + Math.sin(t * 1.5) * .1; P.eye = 1; P.hand = { R: [-.12, .0, .26], L: [.12, .0, .26] }; P.browL = .5; P.browR = .5; P.lookx = .5; P.looky = -.5; };
 EXTRA.bangga = (P, t) => { P.hand = { R: [-.27, .08, .09], L: [.27, .08, .09] }; P.hx = -.14; P.smile = .9; P.mo = .2; P.eye = 1; P.lean = -.1; P.jump = Math.abs(Math.sin(t * 3)) * .02; P.hy = Math.sin(t * 1.2) * .1; };
 EXTRA.takut = (P, t) => { P.eye = 1.35; P.pup = .6; P.mo = .5; P.mw = .8; P.smile = -.5; P.browL = 1; P.browR = 1; P.aLx = -1.5; P.aRx = -1.5; P.aLe = -1.9; P.aRe = -1.9; P.aLz = -.2; P.aRz = -.2; P.shake = Math.sin(t * 42) * .012; P.lean = .1; P.hy = Math.sin(t * 7) * .2; };
+EXTRA.gali_pasir = (P, t, mt) => {   // jongkok menggali/menimbun pasir dengan kedua tangan (tanpa alat)
+  EXTRA.tanam(P, t, mt); const u = (mt / .8) % 1, ty = -.1 + Math.sin(u * 6.283) * .1;
+  P.tool = null; P.hand = { L: [.16, ty, .38], R: [-.16, ty - .03, .38] }; P.smile = .2;
+};
 EXTRA.tunjuk_laut = (P, t) => { P.aRx = -1.75; P.aRz = .12; P.aRe = -.05; P.mo = 0; P.hy = -.15; P.hx = -.05; P.smile = .5; P.browL = .4; P.browR = .5; };
