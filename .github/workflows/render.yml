@@ -1,12 +1,10 @@
 name: render
-# Render video 3D secara PARALEL: scene dibagi ke beberapa job (shard), lalu digabung + audio dicampur.
-# Jalankan: tab Actions -> "render" -> Run workflow. Hasil: artifact "video" (dan rilis opsional).
 on:
   workflow_dispatch:
     inputs:
       cerita:
-        description: "Folder cerita"
-        default: "stories/002-sari-bakau"
+        description: "Folder cerita (contoh: stories/003-sari-penyu)"
+        default: "stories/003-sari-penyu"
       shard:
         description: "Jumlah job paralel (1-15)"
         default: "8"
@@ -25,6 +23,10 @@ jobs:
       matrix: ${{ steps.p.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
+      - name: Cek berkas suara
+        run: |
+          test -f "${{ inputs.cerita }}/storyboard.json" || { echo "storyboard.json tidak ada di ${{ inputs.cerita }}"; exit 1; }
+          test -f "${{ inputs.cerita }}/suara/voice.mp3" || { echo "voice.mp3 tidak ada! Unggah suara/voice.mp3 dulu."; exit 1; }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -46,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.rencana.outputs.matrix) }}
-    name: shard ${{ matrix.i }} (scene ${{ matrix.dari }}–${{ matrix.sampai }})
+    name: shard ${{ matrix.i }} (scene ${{ matrix.dari }}-${{ matrix.sampai }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
