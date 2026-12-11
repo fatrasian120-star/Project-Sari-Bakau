@@ -1287,10 +1287,8 @@
    "set": "pantai",
    "waktu": "malam",
    "trans": {
-    "jenis": "hati",
-    "lama": 0.6,
-    "x": 0.5,
-    "y": 0.55
+    "jenis": "fade",
+    "lama": 0.5
    },
    "kamera": {
     "kunci": [

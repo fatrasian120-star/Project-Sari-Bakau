@@ -89,7 +89,7 @@ adegan = {
         "aktor": [A("pengejek", .66, "pegang_senter", z=.3, hadap=-1, yaw=-.5, aksi_akhir="senter_mati", ganti=.55), A("hero", .34, "senang", z=.2, hadap=1, yaw=.5)],
         "props": [S(kayu=True, gali=1, sembunyiTelur=True), {"jenis": "tukik", "x": NX, "z0": NZ, "z1": -3.2, "skala": 3.0, "n": 6, "mulai": .0, "akhir": 1, "tunda": .2}, OMB]},
  # 16 Bimo berbisik minta ikut jaga
- "16": {"set": "pantai", "waktu": "malam", "trans": {"jenis": "hati", "lama": .6, "x": .5, "y": .55},
+ "16": {"set": "pantai", "waktu": "malam", "trans": {"jenis": "fade", "lama": .5},
         "kamera": cam(K(0, [-.1, 1.1, 4.2], [0, 1.0, 0], 40, .9), K(1, [.1, 1.15, 3.4], [0, 1.05, 0], 36, .9)),
         "aktor": [A("pengejek", .62, "malu", z=.3, hadap=-1, yaw=-.5), A("hero", .36, "tepuk", z=.2, hadap=1, yaw=.5), A("teman1", .14, "lambai", z=.6, hadap=1, yaw=.5)],
         "props": [S(kayu=True, gali=1, sembunyiTelur=True), OMB], "partikel": ["kilau", "kelopak"], "sinar": .5,
