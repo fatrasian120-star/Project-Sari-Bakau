@@ -1,1 +1,1 @@
-Pembaruan: transisi adegan 16 jadi fade
+Pembaruan 004: terumbu karang. Render cerita = stories/004-terumbu-karang

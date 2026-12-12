@@ -232,6 +232,10 @@ function makeProp(gx, spec, i) {
     case 'ombak': return new OmbakProp(gx, spec, i);
     case 'sarang': return new SarangProp(gx, spec, i);
     case 'senter': return new SenterProp(gx, spec, i);
+    case 'cipratan': return new CipratanProp(gx, spec, i);
+    case 'karang': return new KarangProp(gx, spec, i);
+    case 'jangkar': return new JangkarProp(gx, spec, i);
+    case 'ikan': return new IkanProp(gx, spec, i);
     case 'tukik': return new TukikProp(gx, spec, i);
   }
   return makeProp0(gx, spec, i);

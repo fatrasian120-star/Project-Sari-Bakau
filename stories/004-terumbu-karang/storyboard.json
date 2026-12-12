@@ -1,0 +1,2127 @@
+{
+ "tts": "none",
+ "suara": "id-ID-ArdiNeural",
+ "bahasa": "id",
+ "musik": true,
+ "tokoh": {
+  "hero": {
+   "kulit": "#d9a679",
+   "warna": "#f7f7f2",
+   "celana": "#c8312b",
+   "rok": "#c8312b",
+   "rambut": "#1a1118",
+   "gayaRambut": "kuncir",
+   "anak": true,
+   "tas": "#2f6fb0",
+   "dasi": "#c8312b",
+   "lengan": "pendek",
+   "kumis": false
+  },
+  "pengejek": {
+   "kulit": "#c98d5e",
+   "warna": "#f4f4ee",
+   "celana": "#c8312b",
+   "celanaPendek": true,
+   "rambut": "#15100e",
+   "gayaRambut": "rapi",
+   "anak": true,
+   "dasi": "#c8312b",
+   "lengan": "pendek",
+   "kumis": false
+  },
+  "teman1": {
+   "kulit": "#e0b088",
+   "warna": "#f4f4ee",
+   "celana": "#c8312b",
+   "rok": "#c8312b",
+   "rambut": "#2a1a12",
+   "gayaRambut": "kuncir",
+   "anak": true,
+   "dasi": "#c8312b",
+   "lengan": "pendek",
+   "kumis": false
+  },
+  "teman2": {
+   "kulit": "#b9794e",
+   "warna": "#f4f4ee",
+   "celana": "#c8312b",
+   "celanaPendek": true,
+   "rambut": "#120d0c",
+   "gayaRambut": "rapi",
+   "anak": true,
+   "dasi": "#c8312b",
+   "lengan": "pendek",
+   "kumis": false
+  },
+  "ayah": {
+   "kulit": "#a9693f",
+   "warna": "#3d6a86",
+   "celana": "#34343f",
+   "rambut": "#14100e",
+   "gayaRambut": "rapi",
+   "kumis": true,
+   "topi": "caping",
+   "lengan": "panjang"
+  }
+ },
+ "scenes": [
+  {
+   "narasi": "Jangkar ayahku jatuh, dan di bawahnya ada RUMAH ribuan ikan.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -2.6,
+       -2.0,
+       5.2
+      ],
+      "target": [
+       0,
+       -2.5,
+       0
+      ],
+      "fov": 44,
+      "aper": 0.5
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.6,
+       -2.2,
+       4.2
+      ],
+      "target": [
+       0,
+       -2.6,
+       0
+      ],
+      "fov": 42,
+      "aper": 0.6
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [],
+   "waktu": "bawah",
+   "sinar": 0.6,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.5,
+       -0.2,
+       0
+      ],
+      [
+       0.85,
+       0.5,
+       -2.5500000000000003,
+       0
+      ],
+      [
+       1,
+       0.5,
+       -2.5500000000000003,
+       0
+      ]
+     ]
+    },
+    {
+     "jenis": "ikan",
+     "n": 14,
+     "x": 0.5,
+     "z": 0,
+     "r": 1.6
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "kartu": [
+    {
+     "jenis": "judul",
+     "teks": "RUMAH IKAN",
+     "sub": "Cerita Anak Pesisir",
+     "y": 0.105,
+     "skala": 0.62,
+     "mulai": 0.02,
+     "akhir": 0.8,
+     "rot": -4
+    }
+   ],
+   "durasi": 4.97
+  },
+  {
+   "narasi": "Namaku Sari, anak nelayan. Pagi itu, pukul 6, aku ikut ayah melaut bersama Bimo.",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -1.4,
+       1.5,
+       -3.4
+      ],
+      "target": [
+       0.35,
+       1.0,
+       -9
+      ],
+      "fov": 48,
+      "aper": 0.7
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.6,
+       1.5,
+       -4.2
+      ],
+      "target": [
+       0.4,
+       1.05,
+       -9
+      ],
+      "fov": 46,
+      "aper": 0.8
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.36,
+     "aksi": "lambai",
+     "z": -9,
+     "y": 0.34,
+     "hadap": 1,
+     "yaw": 0.5
+    },
+    {
+     "id": "pengejek",
+     "x": 0.6,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.5
+    },
+    {
+     "id": "ayah",
+     "x": 0.88,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.9
+    }
+   ],
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.5
+   },
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "kartu": [
+    {
+     "jenis": "lokasi",
+     "teks": "PERAIRAN PESISIR",
+     "mulai": 0.3,
+     "akhir": 1,
+     "y": 0.075
+    }
+   ],
+   "durasi": 7.03
+  },
+  {
+   "narasi": "Ayah mematikan mesin, lalu jangkarnya meluncur ke bawah.",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.9,
+       1.4,
+       -3.2
+      ],
+      "target": [
+       0.6,
+       1.1,
+       -9
+      ],
+      "fov": 48,
+      "aper": 0.7
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.3,
+       1.35,
+       -3.8
+      ],
+      "target": [
+       0.64,
+       1.05,
+       -9
+      ],
+      "fov": 46,
+      "aper": 0.8
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "ayah",
+     "x": 0.66,
+     "aksi": "tunjuk_laut",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.7
+    },
+    {
+     "id": "hero",
+     "x": 0.38,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": 1,
+     "yaw": 0.6
+    }
+   ],
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "geser-kiri",
+    "lama": 0.45
+   },
+   "fokus": "ayah",
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    },
+    {
+     "jenis": "cipratan",
+     "x": 0.52,
+     "z": -8.0,
+     "mulai": 0.72,
+     "skala": 0.9
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 4.1
+  },
+  {
+   "narasi": "Airnya jernih sekali, dan di dasar aku melihat sesuatu yang berwarna-warni.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -5.5,
+       -1.0,
+       7.5
+      ],
+      "target": [
+       0,
+       -2.0,
+       -1
+      ],
+      "fov": 50,
+      "aper": 0.6
+     },
+     {
+      "t": 1,
+      "pos": [
+       4.5,
+       -1.4000000000000001,
+       7.0
+      ],
+      "target": [
+       0,
+       -2.6,
+       -1
+      ],
+      "fov": 50,
+      "aper": 0.6
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [],
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.45
+   },
+   "sinar": 0.6,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9
+    },
+    {
+     "jenis": "karang",
+     "x": 0.22,
+     "z": -1.3,
+     "tipe": "kipas",
+     "warna": 5,
+     "skala": 1.15,
+     "benih": 11
+    },
+    {
+     "jenis": "karang",
+     "x": 0.74,
+     "z": -1.1,
+     "tipe": "otak",
+     "warna": 2,
+     "skala": 1.1,
+     "benih": 12
+    },
+    {
+     "jenis": "karang",
+     "x": 0.64,
+     "z": -0.1,
+     "tipe": "anemon",
+     "warna": 1,
+     "skala": 1.7,
+     "benih": 13
+    },
+    {
+     "jenis": "karang",
+     "x": 0.14,
+     "z": -0.4,
+     "tipe": "tabung",
+     "warna": 4,
+     "skala": 1.1,
+     "benih": 14
+    },
+    {
+     "jenis": "karang",
+     "x": 0.36,
+     "z": 0.8,
+     "tipe": "bintang",
+     "warna": 0,
+     "skala": 1.3,
+     "benih": 15
+    },
+    {
+     "jenis": "karang",
+     "x": 0.9,
+     "z": 0.9,
+     "tipe": "bulu",
+     "warna": 3,
+     "skala": 1.0,
+     "benih": 16
+    },
+    {
+     "jenis": "karang",
+     "x": 0.86,
+     "z": 0.2,
+     "tipe": "meja",
+     "warna": 3,
+     "skala": 0.9,
+     "benih": 17
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.5,
+       -0.2,
+       0
+      ],
+      [
+       1,
+       0.5,
+       -1.3000000000000003,
+       0
+      ]
+     ],
+     "rot": 0.2
+    },
+    {
+     "jenis": "ikan",
+     "n": 16,
+     "skala": 1.5,
+     "x": 0.35,
+     "z": -2,
+     "r": 2.4
+    },
+    {
+     "jenis": "ikan",
+     "n": 10,
+     "skala": 1.4,
+     "x": 0.7,
+     "z": -4,
+     "r": 2.0,
+     "benih": 2,
+     "warna": [
+      [
+       0.3,
+       0.75,
+       0.95
+      ],
+      [
+       0.5,
+       0.9,
+       1
+      ],
+      [
+       0.95,
+       0.5,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 5.9
+  },
+  {
+   "narasi": "Aku berseru, \"Yah, tunggu! Di bawah ada karang!\"",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.0,
+       1.3,
+       -3.6
+      ],
+      "target": [
+       0.3,
+       1.25,
+       -9
+      ],
+      "fov": 44,
+      "aper": 0.7
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.3,
+       1.3,
+       -4.4
+      ],
+      "target": [
+       0.35,
+       1.3,
+       -9
+      ],
+      "fov": 40,
+      "aper": 0.9
+     }
+    ],
+    "goyang": 1
+   },
+   "fokus": "hero",
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.4,
+     "aksi": "tunjuk_laut",
+     "z": -9,
+     "y": 0.34,
+     "hadap": 1,
+     "yaw": 0.4
+    },
+    {
+     "id": "pengejek",
+     "x": 0.66,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.5
+    },
+    {
+     "id": "ayah",
+     "x": 0.9,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.9
+    }
+   ],
+   "bubble": {
+    "oleh": "hero",
+    "teks": "Yah, tunggu! Di bawah ada karang!",
+    "mulai": 0.1
+   },
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "potong",
+    "lama": 0
+   },
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    }
+   ],
+   "durasi": 4.3
+  },
+  {
+   "narasi": "Terlambat, jangkar sudah mendarat.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -2.8,
+       -1.2000000000000002,
+       5.0
+      ],
+      "target": [
+       0,
+       -2.2,
+       0
+      ],
+      "fov": 46,
+      "aper": 0.8
+     },
+     {
+      "t": 1,
+      "pos": [
+       -2.0,
+       -2.2,
+       4.4
+      ],
+      "target": [
+       0,
+       -2.7,
+       0
+      ],
+      "fov": 44,
+      "aper": 1.0
+     }
+    ],
+    "goyang": 1
+   },
+   "fokus": "pengejek",
+   "aktor": [],
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "zoom",
+    "lama": 0.4
+   },
+   "sinar": 0.5,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9
+    },
+    {
+     "jenis": "karang",
+     "x": 0.22,
+     "z": -1.3,
+     "tipe": "kipas",
+     "warna": 5,
+     "skala": 1.15,
+     "benih": 11
+    },
+    {
+     "jenis": "karang",
+     "x": 0.74,
+     "z": -1.1,
+     "tipe": "otak",
+     "warna": 2,
+     "skala": 1.1,
+     "benih": 12
+    },
+    {
+     "jenis": "karang",
+     "x": 0.64,
+     "z": -0.1,
+     "tipe": "anemon",
+     "warna": 1,
+     "skala": 1.7,
+     "benih": 13
+    },
+    {
+     "jenis": "karang",
+     "x": 0.14,
+     "z": -0.4,
+     "tipe": "tabung",
+     "warna": 4,
+     "skala": 1.1,
+     "benih": 14
+    },
+    {
+     "jenis": "karang",
+     "x": 0.36,
+     "z": 0.8,
+     "tipe": "bintang",
+     "warna": 0,
+     "skala": 1.3,
+     "benih": 15
+    },
+    {
+     "jenis": "karang",
+     "x": 0.9,
+     "z": 0.9,
+     "tipe": "bulu",
+     "warna": 3,
+     "skala": 1.0,
+     "benih": 16
+    },
+    {
+     "jenis": "karang",
+     "x": 0.86,
+     "z": 0.2,
+     "tipe": "meja",
+     "warna": 3,
+     "skala": 0.9,
+     "benih": 17
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.5,
+       -1.0,
+       0
+      ],
+      [
+       0.5,
+       0.5,
+       -2.45,
+       0
+      ],
+      [
+       0.6,
+       0.5,
+       -2.58,
+       0
+      ],
+      [
+       1,
+       0.5,
+       -2.5500000000000003,
+       0
+      ]
+     ],
+     "rot": 0.2
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 2.9
+  },
+  {
+   "narasi": "Bimo menunjuk ke bawah dan tertawa, \"Ah, itu cuma batu warna-warni!\"",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       0.2,
+       1.3,
+       -3.6
+      ],
+      "target": [
+       0.2,
+       1.25,
+       -9
+      ],
+      "fov": 44,
+      "aper": 0.7
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.5,
+       1.3,
+       -4.4
+      ],
+      "target": [
+       0.25,
+       1.3,
+       -9
+      ],
+      "fov": 40,
+      "aper": 0.9
+     }
+    ],
+    "goyang": 1
+   },
+   "fokus": "pengejek",
+   "aktor": [
+    {
+     "id": "pengejek",
+     "x": 0.62,
+     "aksi": "tunjuk_laut",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.6,
+     "aksi_akhir": "tertawa",
+     "ganti": 0.45
+    },
+    {
+     "id": "hero",
+     "x": 0.36,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": 1,
+     "yaw": 0.5
+    }
+   ],
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.4
+   },
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    }
+   ],
+   "bubble": {
+    "oleh": "pengejek",
+    "teks": "Ah, itu cuma batu warna-warni!",
+    "mulai": 0.45
+   },
+   "garis": "fokus",
+   "durasi": 5.54
+  },
+  {
+   "narasi": "Aku tidak mau berdebat. Aku memakai kacamata selam, lalu menyelam untuk memeriksanya sendiri.",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.6,
+       1.5,
+       -5.0
+      ],
+      "target": [
+       -0.1,
+       1.0,
+       -9
+      ],
+      "fov": 44,
+      "aper": 0.8
+     },
+     {
+      "t": 0.6,
+      "pos": [
+       -1.0,
+       1.5,
+       -3.6
+      ],
+      "target": [
+       -0.1,
+       0.8,
+       -8.8
+      ],
+      "fov": 50,
+      "aper": 0.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       -1.4,
+       1.3,
+       -3.4
+      ],
+      "target": [
+       -0.4,
+       -0.2,
+       -8.4
+      ],
+      "fov": 50,
+      "aper": 0.9
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.42,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.55,
+     "aksi_akhir": "kacamata_selam",
+     "ganti": 0.3,
+     "yk": [
+      [
+       0,
+       0.34
+      ],
+      [
+       0.67,
+       0.34
+      ],
+      [
+       0.735,
+       0.87
+      ],
+      [
+       0.79,
+       0.55
+      ],
+      [
+       0.87,
+       -0.5,
+       "j"
+      ],
+      [
+       0.95,
+       -1.8
+      ]
+     ],
+     "xk": [
+      [
+       0,
+       0.42
+      ],
+      [
+       0.7,
+       0.42
+      ],
+      [
+       0.9,
+       0.24
+      ]
+     ],
+     "zk": [
+      [
+       0,
+       -9
+      ],
+      [
+       0.7,
+       -9
+      ],
+      [
+       0.9,
+       -8.2
+      ]
+     ],
+     "yaw_akhir": -1.1
+    },
+    {
+     "id": "pengejek",
+     "x": 0.66,
+     "aksi": "sombong",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.5
+    },
+    {
+     "id": "ayah",
+     "x": 0.9,
+     "aksi": "diam",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.9
+    }
+   ],
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "potong",
+    "lama": 0
+   },
+   "fokus": "hero",
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    },
+    {
+     "jenis": "cipratan",
+     "x": 0.12,
+     "z": -8.0,
+     "mulai": 0.86,
+     "skala": 1.1
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 6.46
+  },
+  {
+   "narasi": "Di bawah sana, jangkar menimpa karang dan sebagian patah.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -2.4,
+       -2.2,
+       4.2
+      ],
+      "target": [
+       0,
+       -2.75,
+       0
+      ],
+      "fov": 44,
+      "aper": 1.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       2.0,
+       -2.3000000000000003,
+       3.6
+      ],
+      "target": [
+       0,
+       -2.75,
+       0
+      ],
+      "fov": 42,
+      "aper": 1.2
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.12,
+     "aksi": "berenang",
+     "z": 0.4,
+     "y": 0.55,
+     "hadap": 1,
+     "yaw": 1.0,
+     "skala": 0.7,
+     "xk": [
+      [
+       0,
+       0.02
+      ],
+      [
+       0.5,
+       0.22
+      ]
+     ],
+     "aksi_akhir": "melayang_kaget",
+     "ganti": 0.5,
+     "yaw_akhir": 0.5
+    }
+   ],
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "zoom",
+    "lama": 0.4
+   },
+   "sinar": 0.5,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9,
+     "patah": [
+      0.05,
+      0.5
+     ]
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.5,
+       -2.5500000000000003,
+       0
+      ],
+      [
+       1,
+       0.5,
+       -2.6,
+       0
+      ]
+     ],
+     "rot": 0.2
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "kartu": [
+    {
+     "jenis": "chip",
+     "teks": "KARANG PATAH",
+     "warna": "kuning",
+     "x": 0.5,
+     "y": 0.12,
+     "mulai": 0.5,
+     "rot": -2
+    }
+   ],
+   "durasi": 4.15
+  },
+  {
+   "narasi": "Ikan-ikan kecil bersembunyi, sementara Bimo masih tertawa KERAS dari atas perahu.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -1.6,
+       -1.6,
+       4.6
+      ],
+      "target": [
+       0,
+       -2.4000000000000004,
+       0
+      ],
+      "fov": 46,
+      "aper": 0.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       -0.6,
+       -1.0,
+       5.0
+      ],
+      "target": [
+       0,
+       -1.9000000000000001,
+       -0.4
+      ],
+      "fov": 46,
+      "aper": 0.9
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.18,
+     "aksi": "melayang_sedih",
+     "z": 0.4,
+     "y": 0.7,
+     "hadap": 1,
+     "yaw": 1.0,
+     "skala": 0.7
+    }
+   ],
+   "waktu": "redup",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.4
+   },
+   "sinar": 0.35,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9,
+     "patah": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.5,
+       -2.6,
+       0
+      ],
+      [
+       1,
+       0.5,
+       -2.6,
+       0
+      ]
+     ],
+     "rot": 0.2
+    },
+    {
+     "jenis": "ikan",
+     "n": 16,
+     "skala": 1.7,
+     "x": 0.5,
+     "z": 0,
+     "r": 1.4,
+     "sembunyi": [
+      0.1,
+      0.6
+     ],
+     "rumah": [
+      -0.3,
+      -2.85,
+      -0.6
+     ]
+    }
+   ],
+   "kartu": [
+    {
+     "jenis": "chip",
+     "teks": "HA HA HA!",
+     "warna": "merah",
+     "x": 0.78,
+     "y": 0.12,
+     "mulai": 0.4,
+     "rot": 6
+    }
+   ],
+   "durasi": 6.1
+  },
+  {
+   "narasi": "Kamu tahu, terumbu karang hanya ada di kurang dari satu persen lautan, tetapi menjadi rumah hampir seperempat jenis makhluk laut.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -3.4,
+       -2.1,
+       4.6
+      ],
+      "target": [
+       0,
+       -2.45,
+       -1
+      ],
+      "fov": 50,
+      "aper": 0.7
+     },
+     {
+      "t": 1,
+      "pos": [
+       3.2,
+       -2.2,
+       4.2
+      ],
+      "target": [
+       0,
+       -2.5,
+       -1
+      ],
+      "fov": 50,
+      "aper": 0.7
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [],
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.5
+   },
+   "sinar": 0.6,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9
+    },
+    {
+     "jenis": "karang",
+     "x": 0.22,
+     "z": -1.3,
+     "tipe": "kipas",
+     "warna": 5,
+     "skala": 1.15,
+     "benih": 11
+    },
+    {
+     "jenis": "karang",
+     "x": 0.74,
+     "z": -1.1,
+     "tipe": "otak",
+     "warna": 2,
+     "skala": 1.1,
+     "benih": 12
+    },
+    {
+     "jenis": "karang",
+     "x": 0.64,
+     "z": -0.1,
+     "tipe": "anemon",
+     "warna": 1,
+     "skala": 1.7,
+     "benih": 13
+    },
+    {
+     "jenis": "karang",
+     "x": 0.14,
+     "z": -0.4,
+     "tipe": "tabung",
+     "warna": 4,
+     "skala": 1.1,
+     "benih": 14
+    },
+    {
+     "jenis": "karang",
+     "x": 0.36,
+     "z": 0.8,
+     "tipe": "bintang",
+     "warna": 0,
+     "skala": 1.3,
+     "benih": 15
+    },
+    {
+     "jenis": "karang",
+     "x": 0.9,
+     "z": 0.9,
+     "tipe": "bulu",
+     "warna": 3,
+     "skala": 1.0,
+     "benih": 16
+    },
+    {
+     "jenis": "karang",
+     "x": 0.86,
+     "z": 0.2,
+     "tipe": "meja",
+     "warna": 3,
+     "skala": 0.9,
+     "benih": 17
+    },
+    {
+     "jenis": "ikan",
+     "n": 22,
+     "skala": 1.6,
+     "x": 0.4,
+     "z": -3,
+     "r": 2.6
+    },
+    {
+     "jenis": "ikan",
+     "n": 16,
+     "skala": 1.6,
+     "x": 0.6,
+     "z": -5,
+     "r": 2.2,
+     "benih": 3,
+     "warna": [
+      [
+       0.3,
+       0.75,
+       0.95
+      ],
+      [
+       0.95,
+       0.5,
+       0.8
+      ],
+      [
+       0.4,
+       0.9,
+       0.6
+      ]
+     ]
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "kartu": [
+    {
+     "jenis": "stat",
+     "angka": 1,
+     "awalan": "< ",
+     "akhiran": "%",
+     "sub": "LUAS LAUTAN",
+     "x": 0.5,
+     "y": 0.2,
+     "mulai": 0.06,
+     "akhir": 0.46,
+     "skala": 0.8
+    },
+    {
+     "jenis": "stat",
+     "angka": 25,
+     "awalan": "± ",
+     "akhiran": "%",
+     "sub": "JENIS MAKHLUK LAUT",
+     "x": 0.5,
+     "y": 0.2,
+     "mulai": 0.54,
+     "akhir": 1,
+     "skala": 0.8
+    }
+   ],
+   "durasi": 8.42
+  },
+  {
+   "narasi": "Karang tumbuh sangat pelan, kurang dari satu sentimeter setahun.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.4,
+       -1.9000000000000001,
+       4.6
+      ],
+      "target": [
+       0,
+       -2.25,
+       0
+      ],
+      "fov": 44,
+      "aper": 1.0
+     },
+     {
+      "t": 1,
+      "pos": [
+       0,
+       -1.9500000000000002,
+       4.0
+      ],
+      "target": [
+       0,
+       -2.3000000000000003,
+       0
+      ],
+      "fov": 40,
+      "aper": 1.0
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.5,
+     "aksi": "melayang_pegang",
+     "z": -0.1,
+     "y": 0.3,
+     "yaw": 0,
+     "skala": 0.8
+    }
+   ],
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "potong",
+    "lama": 0
+   },
+   "sinar": 0.6,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0.42,
+     "tipe": "meja",
+     "warna": 3,
+     "skala": 0.42,
+     "y": -2.58,
+     "rot": 0.4,
+     "tumbuh": [
+      0.7,
+      1.1
+     ]
+    },
+    {
+     "jenis": "karang",
+     "x": 0.15,
+     "z": -0.6,
+     "tipe": "otak",
+     "warna": 4,
+     "skala": 0.8,
+     "benih": 4
+    },
+    {
+     "jenis": "ikan",
+     "n": 14,
+     "skala": 1.0,
+     "x": 0.5,
+     "y": -2.2,
+     "z": 0,
+     "r": 1.6,
+     "benih": 5
+    },
+    {
+     "jenis": "ikan",
+     "n": 10,
+     "skala": 0.9,
+     "x": 0.5,
+     "y": -2.6,
+     "z": 0,
+     "r": 1.3,
+     "benih": 6,
+     "warna": [
+      [
+       0.3,
+       0.75,
+       0.95
+      ],
+      [
+       0.95,
+       0.5,
+       0.8
+      ]
+     ]
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "kartu": [
+    {
+     "jenis": "chip",
+     "teks": "WAKTU DIPERCEPAT",
+     "warna": "kuning",
+     "x": 0.5,
+     "y": 0.1,
+     "mulai": 0.05,
+     "rot": -2
+    },
+    {
+     "jenis": "stat",
+     "angka": 1,
+     "awalan": "< ",
+     "akhiran": " cm",
+     "sub": "TUMBUH PER TAHUN",
+     "x": 0.5,
+     "y": 0.2,
+     "mulai": 0.35,
+     "skala": 0.8
+    }
+   ],
+   "durasi": 4.63
+  },
+  {
+   "narasi": "Aku naik dan menceritakan semuanya pada Ayah.",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.2,
+       1.3,
+       -3.8
+      ],
+      "target": [
+       0.5,
+       1.15,
+       -9
+      ],
+      "fov": 44,
+      "aper": 0.8
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.2,
+       1.3,
+       -4.6
+      ],
+      "target": [
+       0.55,
+       1.2,
+       -9
+      ],
+      "fov": 40,
+      "aper": 0.9
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.42,
+     "aksi": "jelaskan",
+     "z": -9,
+     "y": 0.34,
+     "hadap": 1,
+     "yaw": 0.6
+    },
+    {
+     "id": "ayah",
+     "x": 0.68,
+     "aksi": "heran",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.6
+    }
+   ],
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.45
+   },
+   "fokus": "hero",
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    },
+    {
+     "jenis": "cipratan",
+     "x": 0.3,
+     "z": -8.0,
+     "mulai": 0.02,
+     "skala": 0.6
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 3.27
+  },
+  {
+   "narasi": "Ayah menarik jangkarnya, lalu memindahkannya ke dasar yang berpasir.",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -2.2,
+       -2.0,
+       4.6
+      ],
+      "target": [
+       0,
+       -2.5,
+       0
+      ],
+      "fov": 46,
+      "aper": 1.0
+     },
+     {
+      "t": 0.6,
+      "pos": [
+       -0.6,
+       -1.4000000000000001,
+       5.6
+      ],
+      "target": [
+       0.6,
+       -2.1,
+       0
+      ],
+      "fov": 48,
+      "aper": 0.8
+     },
+     {
+      "t": 1,
+      "pos": [
+       1.4,
+       -1.6,
+       5.2
+      ],
+      "target": [
+       1.4,
+       -2.5,
+       0.6
+      ],
+      "fov": 46,
+      "aper": 0.8
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.05,
+     "aksi": "berenang",
+     "z": 0.4,
+     "y": 0.55,
+     "hadap": 1,
+     "yaw": 1.0,
+     "skala": 0.7,
+     "xk": [
+      [
+       0,
+       0.02
+      ],
+      [
+       0.5,
+       0.2
+      ]
+     ],
+     "aksi_akhir": "melayang_senang",
+     "ganti": 0.55,
+     "yaw_akhir": 0.5
+    }
+   ],
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.5
+   },
+   "sinar": 0.6,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9,
+     "patah": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.5,
+       -2.6,
+       0
+      ],
+      [
+       0.35,
+       0.5,
+       -1.4000000000000001,
+       0
+      ],
+      [
+       0.7,
+       0.75,
+       -1.4000000000000001,
+       0.6
+      ],
+      [
+       1,
+       0.75,
+       -3.18,
+       0.6
+      ]
+     ],
+     "rot": 0.2
+    },
+    {
+     "jenis": "ikan",
+     "n": 18,
+     "skala": 1.7,
+     "x": 0.5,
+     "z": 0,
+     "r": 1.5,
+     "sembunyi": [
+      0,
+      0.01
+     ],
+     "muncul": [
+      0.5,
+      0.95
+     ],
+     "rumah": [
+      -0.3,
+      -2.85,
+      -0.6
+     ]
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 4.63
+  },
+  {
+   "narasi": "Bimo melihat ikan-ikan keluar lagi,",
+   "set": "laut",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -2.0,
+       -1.7000000000000002,
+       5.4
+      ],
+      "target": [
+       0.8,
+       -2.4000000000000004,
+       0
+      ],
+      "fov": 46,
+      "aper": 0.9
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.4,
+       -1.5000000000000002,
+       5.0
+      ],
+      "target": [
+       0.8,
+       -2.4000000000000004,
+       0
+      ],
+      "fov": 46,
+      "aper": 0.9
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "hero",
+     "x": 0.15,
+     "aksi": "melayang_senang",
+     "z": 0.4,
+     "y": 0.7,
+     "hadap": 1,
+     "yaw": 1.0,
+     "skala": 0.7
+    }
+   ],
+   "efek": "kilat",
+   "waktu": "bawah",
+   "trans": {
+    "jenis": "fade",
+    "lama": 0.4
+   },
+   "sinar": 0.65,
+   "props": [
+    {
+     "jenis": "karang",
+     "x": 0.5,
+     "z": 0,
+     "tipe": "cabang",
+     "warna": 0,
+     "skala": 0.9,
+     "patah": [
+      0,
+      0.01
+     ]
+    },
+    {
+     "jenis": "karang",
+     "x": 0.22,
+     "z": -1.3,
+     "tipe": "kipas",
+     "warna": 5,
+     "skala": 1.15,
+     "benih": 11
+    },
+    {
+     "jenis": "karang",
+     "x": 0.74,
+     "z": -1.1,
+     "tipe": "otak",
+     "warna": 2,
+     "skala": 1.1,
+     "benih": 12
+    },
+    {
+     "jenis": "karang",
+     "x": 0.64,
+     "z": -0.1,
+     "tipe": "anemon",
+     "warna": 1,
+     "skala": 1.7,
+     "benih": 13
+    },
+    {
+     "jenis": "karang",
+     "x": 0.14,
+     "z": -0.4,
+     "tipe": "tabung",
+     "warna": 4,
+     "skala": 1.1,
+     "benih": 14
+    },
+    {
+     "jenis": "karang",
+     "x": 0.36,
+     "z": 0.8,
+     "tipe": "bintang",
+     "warna": 0,
+     "skala": 1.3,
+     "benih": 15
+    },
+    {
+     "jenis": "karang",
+     "x": 0.9,
+     "z": 0.9,
+     "tipe": "bulu",
+     "warna": 3,
+     "skala": 1.0,
+     "benih": 16
+    },
+    {
+     "jenis": "karang",
+     "x": 0.86,
+     "z": 0.2,
+     "tipe": "meja",
+     "warna": 3,
+     "skala": 0.9,
+     "benih": 17
+    },
+    {
+     "jenis": "jangkar",
+     "jalur": [
+      [
+       0,
+       0.75,
+       -3.18,
+       0.6
+      ],
+      [
+       1,
+       0.75,
+       -3.18,
+       0.6
+      ]
+     ],
+     "rot": 0.2
+    },
+    {
+     "jenis": "ikan",
+     "n": 18,
+     "skala": 1.7,
+     "x": 0.5,
+     "z": 0,
+     "r": 1.5,
+     "sembunyi": [
+      0,
+      0.01
+     ],
+     "muncul": [
+      0,
+      0.6
+     ],
+     "rumah": [
+      -0.3,
+      -2.85,
+      -0.6
+     ]
+    },
+    {
+     "jenis": "ikan",
+     "n": 10,
+     "skala": 1.4,
+     "x": 0.6,
+     "z": -1,
+     "r": 1.9,
+     "benih": 8,
+     "warna": [
+      [
+       0.3,
+       0.75,
+       0.95
+      ],
+      [
+       0.95,
+       0.5,
+       0.8
+      ],
+      [
+       0.4,
+       0.9,
+       0.6
+      ]
+     ]
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "durasi": 2.5
+  },
+  {
+   "narasi": "lalu berkata pelan, \"Pak, jangkarnya di pasir saja, ya.\"",
+   "set": "pantai",
+   "kamera": {
+    "kunci": [
+     {
+      "t": 0,
+      "pos": [
+       -0.2,
+       1.4,
+       -4.8
+      ],
+      "target": [
+       0.3,
+       1.0,
+       -9
+      ],
+      "fov": 40,
+      "aper": 0.8
+     },
+     {
+      "t": 1,
+      "pos": [
+       0.4,
+       1.35,
+       -5.6
+      ],
+      "target": [
+       0.35,
+       1.1,
+       -9
+      ],
+      "fov": 34,
+      "aper": 1.0
+     }
+    ],
+    "goyang": 1
+   },
+   "aktor": [
+    {
+     "id": "pengejek",
+     "x": 0.6,
+     "aksi": "malu",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.5
+    },
+    {
+     "id": "hero",
+     "x": 0.36,
+     "aksi": "senang",
+     "z": -9,
+     "y": 0.34,
+     "hadap": 1,
+     "yaw": 0.5
+    },
+    {
+     "id": "ayah",
+     "x": 0.86,
+     "aksi": "senang",
+     "z": -9,
+     "y": 0.34,
+     "hadap": -1,
+     "yaw": -0.8
+    }
+   ],
+   "waktu": "cerah",
+   "trans": {
+    "jenis": "geser-kanan",
+    "lama": 0.45
+   },
+   "fokus": "pengejek",
+   "props": [
+    {
+     "jenis": "perahu",
+     "x": 0.5,
+     "z": -9,
+     "laut": true,
+     "skala": 0.85,
+     "goyang": true
+    }
+   ],
+   "partikel": [
+    "kilau"
+   ],
+   "bubble": {
+    "oleh": "pengejek",
+    "teks": "Pak, jangkarnya di pasir saja, ya.",
+    "mulai": 0.3
+   },
+   "garis": "fokus",
+   "kartu": [
+    {
+     "jenis": "stiker",
+     "ikon": "bintang",
+     "x": 0.8,
+     "y": 0.26,
+     "ukuran": 150,
+     "mulai": 0.6,
+     "rot": 12
+    }
+   ],
+   "durasi": 4.09
+  }
+ ],
+ "voice": "suara/voice.mp3"
+}

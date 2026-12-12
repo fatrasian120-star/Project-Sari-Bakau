@@ -19,7 +19,7 @@ function plaidTex(c1, c2) {
   x.fillStyle = c1; x.fillRect(0, 0, 64, 64); x.fillStyle = c2; x.globalAlpha = .55;
   for (const p of [8, 40]) { x.fillRect(p, 0, 12, 64); x.fillRect(0, p, 64, 12); } x.globalAlpha = 1; return cv;
 }
-const POSE0 = { bob: 0, jump: 0, lean: 0, hx: 0, hy: 0, hz: 0, eye: 1, happy: 0, pup: 1, browL: 0, browR: 0, browA: 0, mo: 0, mw: 1, smile: .45, smirk: 0,
+const POSE0 = { gog: 0, bob: 0, jump: 0, lean: 0, hx: 0, hy: 0, hz: 0, eye: 1, happy: 0, pup: 1, browL: 0, browR: 0, browA: 0, mo: 0, mw: 1, smile: .45, smirk: 0,
   kL: 0, kR: 0, aLx: .06, aLz: .10, aLe: -.12, aRx: .06, aRz: .10, aRe: -.12, lL: 0, lR: 0, lookx: 0, looky: 0, shake: 0, step: 0 };
 function poseOf(act, t, mt, ph) {
   const P = Object.assign({}, POSE0), s = Math.sin, ab = Math.abs;
@@ -141,6 +141,13 @@ class Char {
       }
       const br = head.add(mk(m('bridge', () => box(.04, .009, .009)), { tint: [.07, .06, .08] })); br.p = [0, .045, .24];
     }
+    // kacamata selam (muncul bila P.gog > 0: 0..0.5 di dahi, 1 di mata)
+    { const gg = this.gog = head.add(new Node()); gg.visible = false; const OR = [.96, .5, .14];
+      for (const sx of [-1, 1]) {
+        const r = gg.add(mk(m('gfr', () => arcTube(.066, .014, 0, 2 * PI, 24, 6)), { tint: OR, outline: OL * .5 })); r.p = [sx * .092, .035, .238];
+        const ln = gg.add(mk(m('gln', () => disc(.064, 20)), { tint: [.55, .9, 1], alpha: .38, emis: .7, noShadow: true })); ln.p = [sx * .092, .035, .24]; ln.r = [PI / 2, 0, 0]; }
+      gg.add(mk(m('gbr', () => box(.05, .018, .014)), { tint: OR })).p = [0, .04, .243];
+      const st = gg.add(mk(m('gst', () => arcTube(.245, .011, 0, 2 * PI, 36, 5)), { tint: OR })); st.p = [0, .035, -.02]; st.r = [PI / 2, 0, 0]; }
     // jenggot & kumis
     if (sp.jenggot) {
       const b = head.add(mk(m('beard', () => sphere(1, 18, 12)), { tint: [.93, .93, .96], outline: OL })); b.p = [0, -.185, .09]; b.s = [.14, .088, .125];
@@ -192,6 +199,7 @@ class Char {
       this.tp.r = [P.lean + br * .012 * k, Math.sin(t * .9) * .04 * k, sw * .022 * k]; this.hp.r[2] -= sw * .012;   // napas & goyang badan, kepala menyusul
       A[0].sh.r[0] += Math.sin(t * 1.7) * .035 * k; A[1].sh.r[0] += Math.sin(t * 1.7 + 1.3) * .035 * k; A[0].el.r[0] += br * .03 * k; A[1].el.r[0] += br * .03 * k;
       for (const q of [this.arms[0].sh, this.arms[1].sh]) q.s = [1, 1 + br * .012, 1]; }
+    { const g = P.gog || 0; this.gog.visible = g > .01; const k = Math.min(1, g); this.gog.p = [0, lerp(.2, 0, k), lerp(-.03, 0, k)]; this.gog.r = [lerp(-.8, 0, k), 0, 0]; }
     this.applyTool(P, t);
     this.legs[0].r = [P.lL, 0, 0]; this.legs[1].r = [P.lR, 0, 0]; this.knees[0].r = [P.kL || 0, 0, 0]; this.knees[1].r = [P.kR || 0, 0, 0];
     this.legs[0].p[1] = .80 + Math.max(0, -Math.sin(t * 8.5)) * .05 * P.step; this.legs[1].p[1] = .80 + Math.max(0, Math.sin(t * 8.5)) * .05 * P.step;

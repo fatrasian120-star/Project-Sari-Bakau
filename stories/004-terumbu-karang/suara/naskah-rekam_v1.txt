@@ -1,0 +1,31 @@
+=== VERSI BERKESINAMBUNGAN (disarankan: tempel ke ElevenLabs, satu kali rekam) ===
+Jangkar ayahku jatuh, dan di bawahnya ada RUMAH ribuan ikan.
+
+Namaku Sari, anak nelayan. Pagi itu, pukul 6, aku ikut ayah melaut bersama Bimo. Ayah mematikan mesin, lalu jangkarnya meluncur ke bawah. Airnya jernih sekali, sampai dasarnya terlihat.
+
+Bimo menunjuk ke bawah dan tertawa. Itu cuma batu warna-warni! Biarkan saja!
+
+Aku tidak membantah. Aku memakai kacamata selam, lalu turun pelan-pelan ke air.
+
+Di bawah sana, jangkar sudah menimpa karang dan sebagian patah. Ikan-ikan kecil bersembunyi, sementara Bimo masih tertawa KERAS dari atas perahu.
+
+Kamu tahu, terumbu karang hanya ada di kurang dari satu persen lautan, tetapi menjadi rumah hampir seperempat jenis makhluk laut. Karang tumbuh sangat pelan, kurang dari satu sentimeter setahun.
+
+Ayah menarik jangkarnya dan memindahkannya ke dasar yang berpasir. Bimo melihat ikan-ikan keluar lagi, lalu berkata pelan, Pak, jangkarnya di pasir saja, ya.
+
+=== PER ADEGAN (13 adegan, jeda ~0,5 dtk antar baris) ===
+[01] Jangkar ayahku jatuh, dan di bawahnya ada RUMAH ribuan ikan.
+[02] Namaku Sari, anak nelayan. Pagi itu, pukul 6, aku ikut ayah melaut bersama Bimo.
+[03] Ayah mematikan mesin, lalu jangkarnya meluncur ke bawah.
+[04] Airnya jernih sekali, sampai dasarnya terlihat.
+[05] Bimo menunjuk ke bawah dan tertawa.
+[06] Itu cuma batu warna-warni! Biarkan saja!
+[07] Aku tidak membantah. Aku memakai kacamata selam, lalu turun pelan-pelan ke air.
+[08] Di bawah sana, jangkar sudah menimpa karang dan sebagian patah.
+[09] Ikan-ikan kecil bersembunyi, sementara Bimo masih tertawa KERAS dari atas perahu.
+[10] Kamu tahu, terumbu karang hanya ada di kurang dari satu persen lautan, tetapi menjadi rumah hampir seperempat jenis makhluk laut.
+[11] Karang tumbuh sangat pelan, kurang dari satu sentimeter setahun.
+[12] Ayah menarik jangkarnya dan memindahkannya ke dasar yang berpasir.
+[13] Bimo melihat ikan-ikan keluar lagi, lalu berkata pelan, Pak, jangkarnya di pasir saja, ya.
+
+Saran suara: sama seperti cerita 002 dan 003 (Selva - Calm, Warm, Clear). Huruf KAPITAL = tekanan kata.

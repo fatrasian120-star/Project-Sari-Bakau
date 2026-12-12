@@ -17,13 +17,13 @@ AKSI = {"diam", "bicara", "jalan", "tertawa", "tunjuk", "kaget", "pikir", "sombo
 TOPI = {"none", "rambut", "topi", "peci", "kerudung", "caping", "mahkota", "helm", "topi-pelaut"}
 EFEK = {"guncang", "puing", "kilat", ""}
 AKSI |= {"gali", "gali_pasir", "semprot", "tuang", "angkat", "pikul", "keranjang", "bahu", "perut", "melongok", "geleng", "tolak", "salam", "duduk", "jongkok", "jongkok_diam"}
-AKSI |= {"tanam", "bawa", "pegang_bibit", "lari", "lambai", "tepuk", "cemberut", "heran", "malu", "bangga", "takut", "tunjuk_laut", "pegang_senter", "senter_mati"}
+AKSI |= {"tanam", "bawa", "pegang_bibit", "lari", "lambai", "tepuk", "cemberut", "heran", "malu", "bangga", "takut", "tunjuk_laut", "pegang_senter", "senter_mati", "kacamata", "siap_selam", "menyelam", "kacamata_selam", "berenang", "melayang", "melayang_kaget", "melayang_sedih", "melayang_senang", "melayang_tunjuk", "melayang_pegang", "jelaskan"}
 CUACA = {"", "gerimis", "hujan", "badai"}
-WAKTU = {"pagi", "siang", "senja", "badai", "malam", "cerah"}
+WAKTU = {"pagi", "siang", "senja", "badai", "malam", "cerah", "bawah", "redup"}
 TRANS = {"potong", "fade", "geser-kiri", "geser-kanan", "geser-atas", "iris", "bintang", "hati", "ombak", "tirai", "gelembung", "zoom", "kilat"}
 PARTIKEL = {"konfeti", "daun", "kilau", "gelembung", "kelopak", "kunang", "awan"}
 KARTU = {"starburst", "chip", "stat", "vs", "catatan", "waktu", "lokasi", "judul", "fakta", "stiker"}
-PROPS = {"bakau", "sarang", "tukik", "senter", "tunas", "perahu", "ombak", "hektar","kios", "parit", "tanah", "kabut", "hujan-ikan", "karung", "guci", "peti", "papan", "bola", "lonceng", "meja", "pohon", "batu", "koin", "kapal", "teks", "ikan", "padi", "guci", "papan"}
+PROPS = {"bakau", "sarang", "tukik", "senter", "karang", "jangkar", "ikan", "cipratan", "tunas", "perahu", "ombak", "hektar","kios", "parit", "tanah", "kabut", "hujan-ikan", "karung", "guci", "peti", "papan", "bola", "lonceng", "meja", "pohon", "batu", "koin", "kapal", "teks", "ikan", "padi", "guci", "papan"}
 MAX_SCENE_WORDS = 20
 
 DEFAULT = {

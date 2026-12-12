@@ -7,9 +7,9 @@ const FRAME_W = 2.9, wx = x => (x - .5) * FRAME_W;
 let ST, WORLD, SB, CHARS = {}, STARTS = [], SCENEPROPS = {}, FXCTX, TRCTX;
 const WORLDS = {}, $ = id => document.getElementById(id);
 
-function worldName(s) { return s.set === 'pantai' ? 'pantai' : 'sawah'; }
+function worldName(s) { return s.set === 'laut' ? 'laut' : s.set === 'pantai' ? 'pantai' : 'sawah'; }
 function useWorld(name) {
-  if (!WORLDS[name]) WORLDS[name] = name === 'pantai' ? buildPantai(ST.gx) : buildSawah(ST.gx);
+  if (!WORLDS[name]) WORLDS[name] = name === 'laut' ? buildLaut(ST.gx) : name === 'pantai' ? buildPantai(ST.gx) : buildSawah(ST.gx);
   const w = WORLDS[name]; if (WORLD !== w) { WORLD = w; ST.renderShadowStatic(w); } return w;
 }
 
@@ -100,10 +100,13 @@ function renderGL(si, t) {
     let face = a.hadap ?? (x1 >= x0 ? 1 : -1); if (amp > 0) face = x1 >= x0 ? 1 : -1;
     const base = ch.spec.anak ? .72 : .92;
     ch.spec.hadap = face; ch.setTransform(wx(ax), a.z ?? 0, (amp > .5 ? face * 1.15 : (a.yaw !== undefined && act !== 'jalan' ? (a.yaw_akhir !== undefined ? lerp(a.yaw, a.yaw_akhir, ease((t - sw) / .4)) : a.yaw) : face * .5)), a.skala ? base * a.skala : base); ch.root.p[1] = world.levY + (a.y || 0);
+    if (a.yk) { const u = t / dur, K = a.yk; let yy = K[0][1]; for (let i = 1; i < K.length; i++) if (u >= K[i - 1][0]) { const k = clamp((u - K[i - 1][0]) / Math.max(1e-4, K[i][0] - K[i - 1][0])); yy = K[i][2] === 'j' ? lerp(K[i - 1][1], K[i][1], k * k) : lerp(K[i - 1][1], K[i][1], ease(k)); } ch.root.p[1] = world.levY + yy; }
+    if (a.zk) { const u = t / dur, K = a.zk; let zz = K[0][1]; for (let i = 1; i < K.length; i++) if (u >= K[i - 1][0]) zz = lerp(K[i - 1][1], K[i][1], clamp((u - K[i - 1][0]) / Math.max(1e-4, K[i][0] - K[i - 1][0]))); ch.root.p[2] = zz; }
+    if (a.xk) { const u = t / dur, K = a.xk; let xx = K[0][1]; for (let i = 1; i < K.length; i++) if (u >= K[i - 1][0]) xx = lerp(K[i - 1][1], K[i][1], clamp((u - K[i - 1][0]) / Math.max(1e-4, K[i][0] - K[i - 1][0]))); ch.root.p[0] = wx(xx); }
     { // lip-sync: mulut mengikuti amplitudo suara narasi (hero = narator; tokoh lain saat mengucap kutipan bubble)
       const env = (window.ENVA && ENVA[Math.min(ENVA.length - 1, Math.max(0, Math.round(gt * 60)))]) || 0;
       const bsp = s.bubble && s.bubble.oleh === a.id && t >= (s.bubble.mulai ?? .15) * dur;
-      const narr = a.id === 'hero' && !(s.bubble && s.bubble.oleh !== 'hero'), calm = ['diam', 'bicara', 'tunjuk', 'jalan', 'tolak', 'pikir', 'sombong', 'duduk', 'jongkok_diam', 'bangga', 'tunjuk_laut', 'cemberut', 'malu', 'pegang_bibit', 'pegang_senter', 'senter_mati', 'bawa', 'heran', 'takut'].includes(act);
+      const narr = a.id === 'hero' && !(s.bubble && s.bubble.oleh !== 'hero'), calm = ['diam', 'bicara', 'tunjuk', 'jalan', 'tolak', 'pikir', 'sombong', 'duduk', 'jongkok_diam', 'bangga', 'tunjuk_laut', 'cemberut', 'malu', 'pegang_bibit', 'pegang_senter', 'senter_mati', 'kacamata', 'siap_selam', 'kacamata_selam', 'menyelam', 'jelaskan', 'bawa', 'heran', 'takut'].includes(act);
       if (window.ENVA && calm && (bsp || narr)) { const e = Math.min(1, env * 1.25); P.mo = e > .12 ? .15 + e * .75 : 0; P.mw = .9 + e * .25; P.smile = P.mo ? .1 : Math.max(P.smile, .3); }
       else if (window.ENVA && act === 'bicara') P.mo = 0; }
     if (!P.lookx) { const o = (s.aktor || []).find(q => q !== a && CHARS[q.id]); if (o) { const ox = o.jalan_ke !== undefined ? lerp(o.x ?? .5, o.jalan_ke, clamp((t / dur - (o.mulai || 0)) / Math.max(o.lama ?? .85, .05))) : (o.x ?? .5); P.lookx = Math.sign(ox - ax) * .45; } }

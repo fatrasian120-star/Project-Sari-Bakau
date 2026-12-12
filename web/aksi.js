@@ -196,4 +196,43 @@ EXTRA.gali_pasir = (P, t, mt) => {   // jongkok menggali/menimbun pasir dengan k
   EXTRA.tanam(P, t, mt); const u = (mt / .8) % 1, ty = -.1 + Math.sin(u * 6.283) * .1;
   P.tool = null; P.hand = { L: [.16, ty, .38], R: [-.16, ty - .03, .38] }; P.smile = .2;
 };
+EXTRA.kacamata = (P, t, mt) => {   // mengambil kacamata selam dari dahi, memasangnya di mata (tangan kanan ke wajah)
+  const k = sm(mt / .35), d = sm((mt - .45) / .4), up = sm((mt - 1.0) / .3);
+  P.gog = lerp(.5, 1, d); P.hx = .08; P.smile = .45; P.eye = 1;
+  P.aRx = lerp(0, -2.0, k) * (1 - up) + 0; P.aRe = lerp(0, -1.6, k) * (1 - up); P.aRz = .3 * (1 - up);
+  P.aLx = -.2 * k; P.hy = Math.sin(t * 1.3) * .06; P.lookx = .3;
+};
+EXTRA.kacamata_selam = (P, t, mt) => {   // urutan penuh: pasang kacamata (0-1.5s) -> siap (1.5-2.4s) -> menyelam
+  if (mt < 1.5) EXTRA.kacamata(P, t, mt); else if (mt < 2.4) { EXTRA.siap_selam(P, t); P.lean = lerp(.05, .28, sm((mt - 1.5) / .9)); P.aLx = P.aRx = lerp(0, 1.1, sm((mt - 1.5) / .6)); P.kL = P.kR = lerp(0, .6, sm((mt - 1.7) / .7)); } else EXTRA.menyelam(P, t, mt - 2.4);
+};
+EXTRA.siap_selam = (P, t) => {   // kacamata terpasang, ambil napas, tangan mengayun ke belakang
+  P.gog = 1; P.lean = .22; P.aLx = .9; P.aRx = .9; P.aLe = -.1; P.aRe = -.1; P.kL = P.kR = .5; P.lL = P.lR = -.25; P.smile = .6; P.hx = -.05; P.eye = 1.1; P.bob = Math.sin(t * 5) * .01;
+};
+EXTRA.menyelam = (P, t, mt) => {   // lompat menyelam: tangan lurus ke depan atas kepala, badan miring ke bawah
+  const k = sm(mt / .55);
+  P.gog = 1; P.lean = lerp(.2, 1.45, k); P.aLx = lerp(.9, -2.9, k); P.aRx = lerp(.9, -2.9, k); P.aLe = 0; P.aRe = 0; P.aLz = -.05; P.aRz = .05;
+  P.lL = lerp(-.25, .12, k); P.lR = lerp(-.25, .12, k); P.kL = P.kR = lerp(.5, 0, k); P.smile = .3; P.eye = 1.1; P.hx = lerp(0, -.7, k);
+};
+EXTRA.berenang = (P, t) => {   // berenang gaya dada di bawah air: badan mendatar, tangan mengayuh, kaki menendang
+  const g = t * 3.2, c = Math.sin(g);
+  P.gog = 1; P.lean = 1.25 + Math.sin(g * .5) * .04; P.aLx = -2.5 + c * .5; P.aRx = -2.5 - c * .5; P.aLe = -.2; P.aRe = -.2; P.aLz = .35 + c * .15; P.aRz = .35 - c * .15;
+  P.lL = .15 + Math.sin(g + 1) * .4; P.lR = .15 - Math.sin(g + 1) * .4; P.kL = Math.max(0, Math.sin(g + 1)) * .8; P.kR = Math.max(0, -Math.sin(g + 1)) * .8;
+  P.hx = -.85; P.smile = .35; P.eye = 1.05; P.mo = 0; P.bob = Math.sin(t * 1.4) * .06; P.step = 0; P.hy = Math.sin(t * .8) * .1;
+};
+EXTRA.melayang = (P, t) => {   // mengapung tegak sambil mengayuh pelan, menatap ke bawah
+  const g = t * 2.2;
+  P.gog = 1; P.lean = .42; P.aLx = -.5 + Math.sin(g) * .25; P.aRx = -.5 - Math.sin(g) * .25; P.aLz = .7; P.aRz = .7; P.aLe = -.3; P.aRe = -.3;
+  P.lL = -.15 + Math.sin(g * 1.5) * .22; P.lR = -.15 - Math.sin(g * 1.5) * .22; P.kL = .5; P.kR = .35; P.hx = .3; P.smile = .3; P.mo = 0; P.eye = 1.15; P.bob = Math.sin(t * 1.3) * .05; P.step = 0;
+};
+EXTRA.melayang_kaget = (P, t, mt) => { EXTRA.melayang(P, t); const k = sm(mt / .3); P.eye = 1.45; P.pup = .6; P.mo = .6 * k; P.mw = .7; P.smile = -.4; P.browL = 1; P.browR = 1; P.hand = { R: [-.12, .28, .26], L: [.12, .28, .26] }; P.hx = .15; };
+EXTRA.melayang_sedih = (P, t) => { EXTRA.melayang(P, t); P.smile = -.7; P.browA = -.6; P.eye = .85; P.hx = .45; P.aLx = -.2; P.aRx = -.2; };
+EXTRA.melayang_senang = (P, t) => { EXTRA.melayang(P, t); P.smile = 1; P.happy = 1; P.mo = .4; P.mw = 1.1; P.hx = -.05; P.aLx = -2.6 + Math.sin(t * 4) * .15; P.aRx = -2.6 - Math.sin(t * 4) * .15; P.aLz = .5; P.aRz = .5; };
+EXTRA.melayang_tunjuk = (P, t) => { EXTRA.melayang(P, t); P.aRx = -1.6; P.aRz = .1; P.aRe = -.05; P.hx = .2; P.smile = .45; };
+EXTRA.melayang_pegang = (P, t) => {   // menghadap kamera, kedua tangan menyentuh karang di depannya
+  EXTRA.melayang(P, t); const w = Math.sin(t * 1.5) * .04;
+  P.lean = .62; P.aLx = -1.9 + w; P.aRx = -1.9 - w; P.aLz = .28; P.aRz = .28; P.aLe = -.5; P.aRe = -.5; P.hx = .35; P.smile = .8; P.lL = -.1; P.lR = -.3; P.kL = .6; P.kR = .8;
+};
+EXTRA.jelaskan = (P, t) => {   // bercerita dengan kacamata selam di dahi, tangan menunjuk ke bawah
+  P.gog = .5; P.mo = (.25 + .5 * Math.abs(Math.sin(t * 12.5))) * (.55 + .45 * Math.sin(t * 3.1)); P.hy = Math.sin(t * 2.2) * .14; P.smile = .3; P.aRx = -1.1 + Math.sin(t * 3) * .2; P.aRe = -.7; P.aRz = .35; P.aLx = .1; P.hx = .05;
+};
 EXTRA.tunjuk_laut = (P, t) => { P.aRx = -1.75; P.aRz = .12; P.aRe = -.05; P.mo = 0; P.hy = -.15; P.hx = -.05; P.smile = .5; P.browL = .4; P.browR = .5; };
